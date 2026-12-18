@@ -1,0 +1,18 @@
+schema_version = "1.4"
+artifacts = ["/app/shell/plugins/osd/Osd.qml"]
+
+[metadata]
+track = "benchmark"
+category = "plugins-apps"
+difficulty = "medium"
+tags = ["quickshell", "qml", "ipc", "osd", "json", "shell"]
+source = "https://github.com/omacom/omarchy/pull/20846"
+difficulty_explanation = "A special case for --help still reports success for other malformed JSON, and returning an error after calling root.open() still mutates or opens the OSD. Throwing an uncaught exception breaks IPC, while rejecting valid {} or empty payloads regresses normal OSD calls; close/state/ping must remain intact."
+
+[environment]
+network_mode = "no-network"
+
+[verifier]
+environment_mode = "separate"
+network_mode = "no-network"
+timeout_sec = 60
